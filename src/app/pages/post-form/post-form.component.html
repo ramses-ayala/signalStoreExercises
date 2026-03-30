@@ -1,0 +1,18 @@
+<form [formGroup]="formPosts" (ngSubmit)="onSubmit()">
+    <div>
+        <label for="title">Title: </label>
+        <input id="title" type="text" formControlName="title" />
+        @if (formPosts.controls["title"].errors?.["required"] && formPosts.controls["title"].touched) {
+            <div class="alert alert-danger">Title is required.</div>
+        }
+    </div>
+
+    <div>
+        <label for="body">Body: </label>
+        <input id="body" type="text" formControlName="body" />
+        @if (formPosts.controls['body'].errors?.["required"] && formPosts.controls["body"].touched) {
+            <div class="alert alert-danger">Body is required.</div>
+        }
+    </div>
+    <button [disabled]="!formPosts.valid">Post it</button>
+</form>

@@ -1,0 +1,23 @@
+<div>
+    @if (employees.isLoading()) {
+        <ng-container >
+            Loading products...
+        </ng-container>
+    } @else if (employees.error()) {
+        <ng-container >
+            {{ employees.error() }}
+        </ng-container>
+    } @else {
+        <ul>
+            @for (item of employees.entities(); track item) {
+                <div (click)="handleGetEmployeeById(item.id)">
+                    <p>Name: {{ item.name }}</p>
+                    <p>Email: {{ item.email }}</p>
+                    <p>Phone: {{ item.phone }}</p>
+                    <p>Website: {{ item.website }}</p>
+                </div>
+                <hr/>
+            }
+        </ul>
+    }
+</div>

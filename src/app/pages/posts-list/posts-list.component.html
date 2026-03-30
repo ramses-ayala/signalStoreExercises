@@ -1,0 +1,20 @@
+<div>
+    @if (posts.isLoading()) {
+        <ng-container >
+            Loading products...
+        </ng-container>
+    } @else if (posts.error()) {
+        <ng-container >
+            {{ posts.error() }}
+        </ng-container>
+    } @else {
+        <ul>
+            @for (item of posts.posts(); track item) {
+                <div>
+                    <p>title: {{ item.title }}</p>
+                    <p>body: {{ item.body }}</p>
+                </div>
+            }
+        </ul>
+    }
+</div>

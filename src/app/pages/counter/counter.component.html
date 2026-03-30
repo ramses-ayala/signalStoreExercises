@@ -1,0 +1,12 @@
+<p>{{ store.counter() }}</p>
+<p>History</p>
+
+<ul>
+  @for (item of store.history(); track item; let idx = $index) {
+    <li>{{ item }}</li>
+  }
+</ul>
+
+<button (click)="store.increment()">Increment</button>
+<button (click)="store.decrement()" [disabled]="store.isCounterZero()">Decrement</button>
+<button (click)="store.reset()">Reset</button>
